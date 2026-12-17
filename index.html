@@ -843,7 +843,7 @@
       </div>
       <div class="side-foot" data-page-node-id="sf1">
         <div class="foot-stat"><b id="footLinks">0</b><span>收录链接</span></div>
-        <div class="foot-stat"><b>8</b><span>业务分类</span></div>
+        <div class="foot-stat"><b id="sdCatCount">0</b><span>业务分类</span></div>
       </div>
       <div class="side-ver">
         <span class="ver-txt">版本 <b id="appVer">-</b></span>
@@ -980,7 +980,7 @@
 
 const $ = (id) => document.getElementById(id);
 /* 版本戳：改版时必须同时 bump 这里的 APP_VER 与 publish/version.json 的 ver */
-const APP_VER = "2026.12.17.1";
+const APP_VER = "2026.12.17.2";
 /* 跳过浏览器缓存重新加载（带一次性时间戳，保证拿到服务器最新版本） */
 function forceReload(){ try { location.replace(location.pathname + "?v=" + Date.now()); } catch(_){} }
 /* 自动防缓存：比对服务器 version.json 与本页内嵌版本，不一致则自动重载一次 */
@@ -1766,11 +1766,13 @@ function modCommon(root){
 const MODS_KEY = "wb_modules";
 const MODS_VER = 41;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
 function modulesOf(pageId){ const all = load(MODS_KEY, {}); return all[pageId] && all[pageId].v === MODS_VER ? all[pageId].modules : null; }
-/* 链接总数同步：页脚「收录链接」与侧栏「数据管理」说明共用同一数据源，避免写死数字 */
+/* 链接/分类计数同步：页脚与侧栏共用同一数据源，避免写死数字 */
 function updateLinkCounters(){
   const n = allLinksCount();
   const foot = $("footLinks"); if(foot) foot.textContent = n;
   const note = $("sdLinkCount"); if(note) note.textContent = n;
+  const cats = CATS.filter(x => !x.home).length;
+  const catEl = $("sdCatCount"); if(catEl) catEl.textContent = cats;
 }
 function saveModules(pageId, modules){
   const all = load(MODS_KEY, {});
