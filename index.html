@@ -980,7 +980,7 @@
 
 const $ = (id) => document.getElementById(id);
 /* 版本戳：改版时必须同时 bump 这里的 APP_VER 与 publish/version.json 的 ver */
-const APP_VER = "2026.11.17.2";
+const APP_VER = "2026.12.17.1";
 /* 跳过浏览器缓存重新加载（带一次性时间戳，保证拿到服务器最新版本） */
 function forceReload(){ try { location.replace(location.pathname + "?v=" + Date.now()); } catch(_){} }
 /* 自动防缓存：比对服务器 version.json 与本页内嵌版本，不一致则自动重载一次 */
@@ -1006,14 +1006,13 @@ const esc  = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",
 /* 线性 SVG 图标（24x24，stroke 用 currentColor），避免 emoji 在不同系统渲染不一致 */
 const CATS = [
   { id:"home",     label:"首页",       tone:"#8B5CF6", icon:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/>', home:true },
+  { id:"agent",    label:"AI智能", code:"H", tone:"#A97142", icon:'<rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><path d="M5 5l2 2"/><path d="M19 5l-2 2"/>' },
   { id:"product",  label:"产品开发",   code:"A", tone:"#10B981", icon:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3 3-4 1.5 4 2 4z"/>' },
   { id:"visual",   label:"视觉相关",   code:"B", tone:"#B87333", icon:'<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 10 10c0 2.4-1.5 5-2 6l-1.5 1.5L17 21"/><path d="M9 17l1.5 1.5L12 21"/>' },
   { id:"ops",      label:"运营相关",   code:"C", tone:"#FB923C", icon:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>' },
   { id:"erp",      label:"ERP官网",    code:"D", tone:"#3B82F6", icon:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
   { id:"finance",  label:"财务相关",   code:"E", tone:"#F97316", icon:'<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="15" r="1"/><path d="M11 15h6"/>' },
-  { id:"news",     label:"新闻资讯",   code:"F", tone:"#D9A94C", icon:'<path d="M4 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4z"/><path d="M4 8h16"/><path d="M8 4v16"/><circle cx="11" cy="13" r=".5"/><circle cx="14" cy="16" r=".5"/><circle cx="11" cy="19" r=".5"/>' },
   { id:"forms",    label:"表单与数据审核", code:"G", tone:"#10B981", icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M15.5 17.5l.8.8 1.4-1.6"/>' },
-  { id:"agent",    label:"智能体相关", code:"H", tone:"#A97142", icon:'<rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><path d="M5 5l2 2"/><path d="M19 5l-2 2"/>' }
 ];
 
 /* --- 1) 常用网址 --- */
@@ -1124,6 +1123,17 @@ function domainFromUrl(url){
    优先于 DuckDuckGo/Google/原站 favicon 抓取，加新图标只需：把 png/svg 丢到 assets/，在此注册一行。
    例：{ "卖家精灵": "assets/sellersprite.png" } */
 const ICON_OVERRIDES = {
+  "Chatgpt": "assets/logos/Chatgpt.png",
+  "WorkBuddy": "assets/logos/WorkBuddy.png",
+  "Claude Code": "assets/logos/Claude Code.png",
+  "Gemini": "assets/logos/Gemini.png",
+  "Grok": "assets/logos/Grok.png",
+  "Kimi": "assets/logos/Kimi.png",
+  "DeepSeek": "assets/logos/DeepSeek.png",
+  "豆包": "assets/logos/豆包.png",
+  "欧拉聚合大模型": "assets/logos/欧拉聚合大模型.png",
+  "Github": "assets/logos/Github.png",
+  "n8n": "assets/logos/n8n.png",
   "西柚新爆品": "assets/logos/西柚新爆品.jpg",
   "灯大类新品榜": "assets/logos/灯大类新品榜.jpg",
   "户外灯具新品榜": "assets/logos/户外灯具新品榜.jpg",
@@ -1204,27 +1214,12 @@ const ICON_OVERRIDES = {
   "链接打造表": "assets/logos/链接打造表.png",
   "华海韵物流": "assets/logos/华海韵物流.png",
   "补货系数": "assets/logos/补货系数.png",
+  "聚水潭": "assets/logos/聚水潭.png",
+  "领星": "assets/logos/领星.png",
   "PingPong": "assets/logos/PingPong.png",
   "万里汇": "assets/logos/万里汇.png",
-  "聚水潭": "assets/logos/聚水潭.png",
   "电子税务局": "assets/logos/电子税务局.png",
   "利润看板": "assets/logos/利润看板.png",
-  "AIhot": "assets/logos/AIhot.png",
-  "雨果网": "assets/logos/雨果网.png",
-  "亿恩网": "assets/logos/亿恩网.png",
-  "海关总署": "assets/logos/海关总署.png",
-  "Digital Commerce 360": "assets/logos/Digital Commerce 360.png",
-  "Reddit": "assets/logos/Reddit.png",
-  "人民网": "assets/logos/人民网.png",
-  "新华网": "assets/logos/新华网.png",
-  "央视网": "assets/logos/央视网.png",
-  "中国网": "assets/logos/中国网.png",
-  "中国日报网": "assets/logos/中国日报网.png",
-  "中国经济网": "assets/logos/中国经济网.png",
-  "财新网": "assets/logos/财新网.png",
-  "每经网": "assets/logos/每经网.png",
-  "虎嗅网": "assets/logos/虎嗅网.png",
-  "钛媒体": "assets/logos/钛媒体.png",
   "资料汇总链接": "",
   "行政部": "",
   "财务部": "",
@@ -1237,17 +1232,6 @@ const ICON_OVERRIDES = {
   "跨部门任务": "",
   "Codex Skill": "",
   "优麦云教程": "",
-  "Chatgpt": "assets/logos/Chatgpt.png",
-  "WorkBuddy": "assets/logos/WorkBuddy.png",
-  "Claude Code": "assets/logos/Claude Code.png",
-  "Gemini": "assets/logos/Gemini.png",
-  "Grok": "assets/logos/Grok.png",
-  "Kimi": "assets/logos/Kimi.png",
-  "DeepSeek": "assets/logos/DeepSeek.png",
-  "豆包": "assets/logos/豆包.png",
-  "Github": "assets/logos/Github.png",
-  "n8n": "assets/logos/n8n.png",
-  "领星": "assets/logos/领星.png",
 };
 function createIcon(name, url, cls, pageId){
   const ico = document.createElement("div");
@@ -1780,7 +1764,7 @@ function modCommon(root){
 /* --- 2) AMZ --- */
 /* ========== 通用「模块 → 子链接」渲染器（AMZ 等业务页复用） ========== */
 const MODS_KEY = "wb_modules";
-const MODS_VER = 40;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
+const MODS_VER = 41;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
 function modulesOf(pageId){ const all = load(MODS_KEY, {}); return all[pageId] && all[pageId].v === MODS_VER ? all[pageId].modules : null; }
 /* 链接总数同步：页脚「收录链接」与侧栏「数据管理」说明共用同一数据源，避免写死数字 */
 function updateLinkCounters(){
@@ -1797,6 +1781,23 @@ function saveModules(pageId, modules){
 function defaultModules(pageId){
   const p = pageId;
   const all = {
+  agent: [
+    { id:"m_agent_0", title:"工具链接", collapsed:false, links:[
+      { id:"l_agent_0_0", name:"Chatgpt", url:"https://chatgpt.com/", visits:0 },
+      { id:"l_agent_0_1", name:"WorkBuddy", url:"https://www.workbuddy.cn", visits:0 },
+      { id:"l_agent_0_2", name:"Claude Code", url:"https://claude.ai", visits:0 },
+      { id:"l_agent_0_3", name:"Gemini", url:"https://gemini.google.com", visits:0 },
+      { id:"l_agent_0_4", name:"Grok", url:"https://grok.com", visits:0 },
+      { id:"l_agent_0_5", name:"Kimi", url:"https://kimi.com", visits:0 },
+      { id:"l_agent_0_6", name:"DeepSeek", url:"https://chat.deepseek.com", visits:0 },
+      { id:"l_agent_0_7", name:"豆包", url:"https://www.doubao.com", visits:0 },
+      { id:"l_agent_0_8", name:"欧拉聚合大模型", url:"https://oura.lk666.ai/home?menu=all", visits:0 },
+    ] },
+    { id:"m_agent_1", title:"代码平台", collapsed:false, links:[
+      { id:"l_agent_1_0", name:"Github", url:"https://github.com/", visits:0 },
+      { id:"l_agent_1_1", name:"n8n", url:"https://n8n.io/", visits:0 },
+    ] },
+  ],
   product: [
     { id:"m_product_0", title:"潜力新爆品", collapsed:false, links:[
       { id:"l_product_0_0", name:"西柚新爆品", url:"https://www.xydc.com/detail/product_radar?xiyou-insights-web=%2Fproduct-radar%2Fhot-ranking%2FUS%3FhotRankingFilters%3D%255B%257B%2522type%2522%253A%2522custom%2522%252C%2522field%2522%253A%2522categoryIds%2522%252C%2522value%2522%253A%255B%257B%2522categoryId%2522%253A%2522us_202609_9P_pcwqcp%2522%252C%2522categoryName%2522%253A%2522%25E7%2585%25A7%25E6%2598%258E%2528Lighting%2529%2522%257D%255D%257D%255D", visits:0 },
@@ -1965,38 +1966,6 @@ function defaultModules(pageId){
       { id:"l_finance_1_0", name:"利润看板", url:"https://omni-profit-dashboard.app.workbuddy.host/?sharecode=HCRAPQOGHI", visits:0 },
     ] },
   ],
-  news: [
-    { id:"m_news_0", title:"AI资讯", collapsed:false, links:[
-      { id:"l_news_0_0", name:"AIhot", url:"https://aihot.news/daily", visits:0 },
-    ] },
-    { id:"m_news_1", title:"跨境资讯", collapsed:false, links:[
-      { id:"l_news_1_0", name:"雨果网", url:"https://www.cifnews.com/", visits:0 },
-      { id:"l_news_1_1", name:"亿恩网", url:"https://www.ennews.com", visits:0 },
-    ] },
-    { id:"m_news_2", title:"出口数据", collapsed:false, links:[
-      { id:"l_news_2_0", name:"海关总署", url:"http://www.customs.gov.cn", visits:0 },
-    ] },
-    { id:"m_news_3", title:"北美动态", collapsed:false, links:[
-      { id:"l_news_3_0", name:"Digital Commerce 360", url:"https://www.digitalcommerce360.com/", visits:0 },
-      { id:"l_news_3_1", name:"Reddit", url:"https://www.reddit.com/", visits:0 },
-    ] },
-    { id:"m_news_4", title:"时政要闻", collapsed:false, links:[
-      { id:"l_news_4_0", name:"人民网", url:"https://www.people.com.cn", visits:0 },
-      { id:"l_news_4_1", name:"新华网", url:"https://www.xinhuanet.com", visits:0 },
-      { id:"l_news_4_2", name:"央视网", url:"https://www.cctv.com", visits:0 },
-      { id:"l_news_4_3", name:"中国网", url:"https://www.china.com.cn", visits:0 },
-      { id:"l_news_4_4", name:"中国日报网", url:"https://www.chinadaily.com.cn", visits:0 },
-      { id:"l_news_4_5", name:"中国经济网", url:"https://www.ce.cn", visits:0 },
-    ] },
-    { id:"m_news_5", title:"财经新闻", collapsed:false, links:[
-      { id:"l_news_5_0", name:"财新网", url:"https://www.caixin.com", visits:0 },
-      { id:"l_news_5_1", name:"每经网", url:"https://www.nbd.com.cn", visits:0 },
-    ] },
-    { id:"m_news_6", title:"科技资讯", collapsed:false, links:[
-      { id:"l_news_6_0", name:"虎嗅网", url:"https://www.huxiu.com/", visits:0 },
-      { id:"l_news_6_1", name:"钛媒体", url:"https://www.tmtpost.com/", visits:0 },
-    ] },
-  ],
   forms: [
     { id:"m_forms_0", title:"周期资料", collapsed:false, links:[
       { id:"l_forms_0_0", name:"资料汇总链接", url:"https://ycncsg8m1oyd.feishu.cn/wiki/QQTjw9EhCiDSHTkCKgHcg9o1npd?table=tbl6yeXIFklrHdgm&view=vewfArJsld", visits:0 },
@@ -2017,22 +1986,6 @@ function defaultModules(pageId){
     { id:"m_forms_3", title:"培训资料", collapsed:false, links:[
       { id:"l_forms_3_0", name:"Codex Skill", url:"https://ycncsg8m1oyd.feishu.cn/wiki/BcztwokLxiJVzdkD9Rrc5BJhnMc", visits:0 },
       { id:"l_forms_3_1", name:"优麦云教程", url:"https://ycncsg8m1oyd.feishu.cn/wiki/XN8iw3AlyiBPzkk3OBvcSY6Mnne", visits:0 },
-    ] },
-  ],
-  agent: [
-    { id:"m_agent_0", title:"工具链接", collapsed:false, links:[
-      { id:"l_agent_0_0", name:"Chatgpt", url:"https://chatgpt.com/", visits:0 },
-      { id:"l_agent_0_1", name:"WorkBuddy", url:"https://www.workbuddy.cn", visits:0 },
-      { id:"l_agent_0_2", name:"Claude Code", url:"https://claude.ai", visits:0 },
-      { id:"l_agent_0_3", name:"Gemini", url:"https://gemini.google.com", visits:0 },
-      { id:"l_agent_0_4", name:"Grok", url:"https://grok.com", visits:0 },
-      { id:"l_agent_0_5", name:"Kimi", url:"https://kimi.com", visits:0 },
-      { id:"l_agent_0_6", name:"DeepSeek", url:"https://chat.deepseek.com", visits:0 },
-      { id:"l_agent_0_7", name:"豆包", url:"https://www.doubao.com", visits:0 },
-    ] },
-    { id:"m_agent_1", title:"代码平台", collapsed:false, links:[
-      { id:"l_agent_1_0", name:"Github", url:"https://github.com/", visits:0 },
-      { id:"l_agent_1_1", name:"n8n", url:"https://n8n.io/", visits:0 },
     ] },
   ],
   };
@@ -2314,9 +2267,9 @@ const MODULES = {
   ops:     { render: (root)=>renderModules(root,"ops"),     desc:"运营相关的 BSR / 秒杀榜单与工具链接" },
   erp:     { render: (root)=>renderModules(root,"erp"),     desc:"ERP 官网与后台入口" },
   finance: { render: (root)=>renderModules(root,"finance"), desc:"营收、应收、收款与对账工具" },
-  news:    { render: (root)=>renderModules(root,"news"),    desc:"AI / 时政 / 财经 / 科技 / 跨境资讯" },
+
   forms:   { render: (root)=>renderModules(root,"forms"),   desc:"周期资料、部门文件夹、协作表与培训资料" },
-  agent:   { render: (root)=>renderModules(root,"agent"),   desc:"AI 工具与代码平台入口" }
+  agent:   { render: (root)=>renderModules(root,"agent"),   desc:"AI 智能工具与代码平台入口" }
 };
 
 function sectionTitle(t){ const h = document.createElement("div"); h.className = "sub"; h.style.marginTop = "20px"; h.textContent = t; return h; }
@@ -2712,7 +2665,7 @@ const CAT_KEYWORDS = {
   ops:     ["运营","广告","推广","亚马逊","amz","amazon","shopee","tiktok","物流","仓储","店铺","卖家","listing","投放"],
   erp:     ["erp","系统","官网","后台","wms","oms","管理","mes"],
   finance: ["财务","税","发票","报销","汇率","结算","银行","利润","成本","工资","账单"],
-  news:    ["新闻","资讯","行业","论坛","知乎","公众号","趋势","报告","媒体"],
+
   forms:   ["表单","审核","审批","数据","报表","问卷","登记","流程"],
   agent:   ["智能体","ai","gpt","agent","机器人","助手","大模型","copilot"]
 };
