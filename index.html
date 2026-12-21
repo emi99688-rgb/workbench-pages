@@ -980,7 +980,7 @@
 
 const $ = (id) => document.getElementById(id);
 /* 版本戳：改版时必须同时 bump 这里的 APP_VER 与 publish/version.json 的 ver */
-const APP_VER = "2026.12.17.2";
+const APP_VER = "2026.12.21.1";
 /* 跳过浏览器缓存重新加载（带一次性时间戳，保证拿到服务器最新版本） */
 function forceReload(){ try { location.replace(location.pathname + "?v=" + Date.now()); } catch(_){} }
 /* 自动防缓存：比对服务器 version.json 与本页内嵌版本，不一致则自动重载一次 */
@@ -1132,6 +1132,23 @@ const ICON_OVERRIDES = {
   "DeepSeek": "assets/logos/DeepSeek.png",
   "豆包": "assets/logos/豆包.png",
   "欧拉聚合大模型": "assets/logos/欧拉聚合大模型.png",
+  "纳米Work": "assets/logos/纳米Work.png",
+  "魔搭社区": "assets/logos/魔搭社区.png",
+  "硅基流动": "assets/logos/硅基流动.png",
+  "阿里云百炼": "assets/logos/阿里云百炼.png",
+  "哩布哩布AI": "assets/logos/哩布哩布AI.png",
+  "RunningHub": "assets/logos/RunningHub.png",
+  "吐司AI": "assets/logos/吐司AI.png",
+  "稿定AI": "assets/logos/稿定AI.png",
+  "堆友AI": "assets/logos/堆友AI.png",
+  "There's An Al For That": "assets/logos/There's An Al For That.png",
+  "Toolify.ai": "assets/logos/Toolify.ai.png",
+  "TopAl.tools": "assets/logos/TopAl.tools.png",
+  "Alxploria": "assets/logos/Alxploria.png",
+  "Product Hunt": "assets/logos/Product Hunt.png",
+  "Hugging Face": "assets/logos/Hugging Face.png",
+  "OpenRouter": "assets/logos/OpenRouter.png",
+  "Zapier Al": "assets/logos/Zapier Al.png",
   "Github": "assets/logos/Github.png",
   "n8n": "assets/logos/n8n.png",
   "西柚新爆品": "assets/logos/西柚新爆品.jpg",
@@ -1764,7 +1781,7 @@ function modCommon(root){
 /* --- 2) AMZ --- */
 /* ========== 通用「模块 → 子链接」渲染器（AMZ 等业务页复用） ========== */
 const MODS_KEY = "wb_modules";
-const MODS_VER = 41;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
+const MODS_VER = 43;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
 function modulesOf(pageId){ const all = load(MODS_KEY, {}); return all[pageId] && all[pageId].v === MODS_VER ? all[pageId].modules : null; }
 /* 链接/分类计数同步：页脚与侧栏共用同一数据源，避免写死数字 */
 function updateLinkCounters(){
@@ -1793,11 +1810,30 @@ function defaultModules(pageId){
       { id:"l_agent_0_5", name:"Kimi", url:"https://kimi.com", visits:0 },
       { id:"l_agent_0_6", name:"DeepSeek", url:"https://chat.deepseek.com", visits:0 },
       { id:"l_agent_0_7", name:"豆包", url:"https://www.doubao.com", visits:0 },
-      { id:"l_agent_0_8", name:"欧拉聚合大模型", url:"https://oura.lk666.ai/home?menu=all", visits:0 },
     ] },
-    { id:"m_agent_1", title:"代码平台", collapsed:false, links:[
-      { id:"l_agent_1_0", name:"Github", url:"https://github.com/", visits:0 },
-      { id:"l_agent_1_1", name:"n8n", url:"https://n8n.io/", visits:0 },
+    { id:"m_agent_1", title:"聚合平台", collapsed:false, links:[
+      { id:"l_agent_1_0", name:"欧拉聚合大模型", url:"https://oura.lk666.ai/home?menu=all", visits:0 },
+      { id:"l_agent_1_1", name:"纳米Work", url:"https://work.n.cn/", visits:0 },
+      { id:"l_agent_1_2", name:"魔搭社区", url:"https://www.modelscope.cn/", visits:0 },
+      { id:"l_agent_1_3", name:"硅基流动", url:"https://www.siliconflow.cn/", visits:0 },
+      { id:"l_agent_1_4", name:"阿里云百炼", url:"https://www.aliyun.com/product/bailian", visits:0 },
+      { id:"l_agent_1_5", name:"哩布哩布AI", url:"https://www.liblib.art/", visits:0 },
+      { id:"l_agent_1_6", name:"RunningHub", url:"https://www.runninghub.cn/", visits:0 },
+      { id:"l_agent_1_7", name:"吐司AI", url:"https://tusi.cn/", visits:0 },
+      { id:"l_agent_1_8", name:"稿定AI", url:"https://www.gaoding.art/", visits:0 },
+      { id:"l_agent_1_9", name:"堆友AI", url:"https://d.design/", visits:0 },
+      { id:"l_agent_1_10", name:"There's An Al For That", url:"https://theresanaiforthat.com/", visits:0 },
+      { id:"l_agent_1_11", name:"Toolify.ai", url:"https://www.toolify.ai/", visits:0 },
+      { id:"l_agent_1_12", name:"TopAl.tools", url:"https://topai.tools/", visits:0 },
+      { id:"l_agent_1_13", name:"Alxploria", url:"https://www.aixploria.com/en/ultimate-list-ai/", visits:0 },
+      { id:"l_agent_1_14", name:"Product Hunt", url:"https://www.producthunt.com/topics/artificial-intelligence", visits:0 },
+      { id:"l_agent_1_15", name:"Hugging Face", url:"https://huggingface.co/", visits:0 },
+      { id:"l_agent_1_16", name:"OpenRouter", url:"https://openrouter.ai/", visits:0 },
+      { id:"l_agent_1_17", name:"Zapier Al", url:"https://zapier.com/ai", visits:0 },
+    ] },
+    { id:"m_agent_2", title:"代码平台", collapsed:false, links:[
+      { id:"l_agent_2_0", name:"Github", url:"https://github.com/", visits:0 },
+      { id:"l_agent_2_1", name:"n8n", url:"https://n8n.io/", visits:0 },
     ] },
   ],
   product: [
