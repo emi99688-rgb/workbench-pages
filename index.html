@@ -980,7 +980,7 @@
 
 const $ = (id) => document.getElementById(id);
 /* 版本戳：改版时必须同时 bump 这里的 APP_VER 与 publish/version.json 的 ver */
-const APP_VER = "2026.12.21.1";
+const APP_VER = "2026.12.22.1";
 /* 跳过浏览器缓存重新加载（带一次性时间戳，保证拿到服务器最新版本） */
 function forceReload(){ try { location.replace(location.pathname + "?v=" + Date.now()); } catch(_){} }
 /* 自动防缓存：比对服务器 version.json 与本页内嵌版本，不一致则自动重载一次 */
@@ -1191,6 +1191,10 @@ const ICON_OVERRIDES = {
   "家居改善类目总榜": "assets/logos/家居改善类目总榜.png",
   "即梦": "assets/logos/即梦.png",
   "Midjourney": "assets/logos/Midjourney.png",
+  "Runway": "assets/logos/Runway.png",
+  "可灵": "assets/logos/可灵.png",
+  "Pika": "assets/logos/Pika.png",
+  "APIMart": "assets/logos/APIMart.png",
   "Pinterest": "assets/logos/Pinterest.png",
   "Pexels": "assets/logos/Pexels.png",
   "Unsplash": "assets/logos/Unsplash.png",
@@ -1781,7 +1785,7 @@ function modCommon(root){
 /* --- 2) AMZ --- */
 /* ========== 通用「模块 → 子链接」渲染器（AMZ 等业务页复用） ========== */
 const MODS_KEY = "wb_modules";
-const MODS_VER = 43;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
+const MODS_VER = 44;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
 function modulesOf(pageId){ const all = load(MODS_KEY, {}); return all[pageId] && all[pageId].v === MODS_VER ? all[pageId].modules : null; }
 /* 链接/分类计数同步：页脚与侧栏共用同一数据源，避免写死数字 */
 function updateLinkCounters(){
@@ -1908,6 +1912,10 @@ function defaultModules(pageId){
     { id:"m_visual_0", title:"视频工具", collapsed:false, links:[
       { id:"l_visual_0_0", name:"即梦", url:"https://jimeng.jianying.com/ai-tool/home", visits:0 },
       { id:"l_visual_0_1", name:"Midjourney", url:"https://www.midjourney.com", visits:0 },
+      { id:"l_visual_0_2", name:"Runway", url:"https://runwayml.com/", visits:0 },
+      { id:"l_visual_0_3", name:"可灵", url:"https://klingai.com/", visits:0 },
+      { id:"l_visual_0_4", name:"Pika", url:"https://pika.art/", visits:0 },
+      { id:"l_visual_0_5", name:"APIMart", url:"https://apimart.ai/zh", visits:0 },
     ] },
     { id:"m_visual_1", title:"素材网站", collapsed:false, links:[
       { id:"l_visual_1_0", name:"Pinterest", url:"https://www.pinterest.com/", visits:0 },
