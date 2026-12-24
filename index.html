@@ -980,7 +980,7 @@
 
 const $ = (id) => document.getElementById(id);
 /* 版本戳：改版时必须同时 bump 这里的 APP_VER 与 publish/version.json 的 ver */
-const APP_VER = "2026.12.23.1";
+const APP_VER = "2026.12.24.1";
 /* 跳过浏览器缓存重新加载（带一次性时间戳，保证拿到服务器最新版本） */
 function forceReload(){ try { location.replace(location.pathname + "?v=" + Date.now()); } catch(_){} }
 /* 自动防缓存：比对服务器 version.json 与本页内嵌版本，不一致则自动重载一次 */
@@ -1010,6 +1010,7 @@ const CATS = [
   { id:"product",  label:"产品开发",   code:"A", tone:"#10B981", icon:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3 3-4 1.5 4 2 4z"/>' },
   { id:"visual",   label:"视觉相关",   code:"B", tone:"#B87333", icon:'<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 10 10c0 2.4-1.5 5-2 6l-1.5 1.5L17 21"/><path d="M9 17l1.5 1.5L12 21"/>' },
   { id:"ops",      label:"运营相关",   code:"C", tone:"#FB923C", icon:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>' },
+  { id:"logistics",label:"物流相关",   code:"F", tone:"#D9A94C", icon:'<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>' },
   { id:"erp",      label:"ERP官网",    code:"D", tone:"#3B82F6", icon:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
   { id:"finance",  label:"财务相关",   code:"E", tone:"#F97316", icon:'<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="15" r="1"/><path d="M11 15h6"/>' },
   { id:"forms",    label:"表单与数据审核", code:"G", tone:"#10B981", icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M15.5 17.5l.8.8 1.4-1.6"/>' },
@@ -1222,20 +1223,20 @@ const ICON_OVERRIDES = {
   "AMZ123": "assets/logos/AMZ123.png",
   "集成网址": "assets/logos/集成网址.png",
   "365Agent": "assets/logos/365Agent.png",
-  "长河物流": "assets/logos/长河物流.png",
   "直评QA": "assets/logos/直评QA.png",
-  "头程看板": "assets/logos/头程看板.png",
   "补货建议看板": "assets/logos/补货建议看板.png",
   "滞销跟进看板": "assets/logos/滞销跟进看板.png",
-  "畅飞物流": "assets/logos/畅飞物流.png",
-  "货件跟踪": "assets/logos/货件跟踪.png",
-  "纳百万物流": "assets/logos/纳百万物流.png",
   "极目": "assets/logos/极目.png",
   "H10": "assets/logos/H10.png",
   "链接打造表": "assets/logos/链接打造表.png",
-  "华海韵物流": "assets/logos/华海韵物流.png",
   "补货系数": "assets/logos/补货系数.png",
   "ALIVOY": "assets/logos/ALIVOY.png",
+  "长河物流": "assets/logos/长河物流.png",
+  "纳百万物流": "assets/logos/纳百万物流.png",
+  "畅飞物流": "assets/logos/畅飞物流.png",
+  "华海韵物流": "assets/logos/华海韵物流.png",
+  "货件跟踪": "assets/logos/货件跟踪.png",
+  "头程看板": "assets/logos/头程看板.png",
   "聚水潭": "assets/logos/聚水潭.png",
   "领星": "assets/logos/领星.png",
   "PingPong": "assets/logos/PingPong.png",
@@ -1786,7 +1787,7 @@ function modCommon(root){
 /* --- 2) AMZ --- */
 /* ========== 通用「模块 → 子链接」渲染器（AMZ 等业务页复用） ========== */
 const MODS_KEY = "wb_modules";
-const MODS_VER = 45;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
+const MODS_VER = 46;   // 默认链接数据版本；默认值变动时自增，刷新即覆盖本地旧数据
 function modulesOf(pageId){ const all = load(MODS_KEY, {}); return all[pageId] && all[pageId].v === MODS_VER ? all[pageId].modules : null; }
 /* 链接/分类计数同步：页脚与侧栏共用同一数据源，避免写死数字 */
 function updateLinkCounters(){
@@ -1981,20 +1982,26 @@ function defaultModules(pageId){
       { id:"l_ops_6_5", name:"AMZ123", url:"https://www.amz123.com/", visits:0 },
       { id:"l_ops_6_6", name:"集成网址", url:"https://kjds365.cn/", visits:0 },
       { id:"l_ops_6_7", name:"365Agent", url:"https://ai.kjds365.cn/aips-account/", visits:0 },
-      { id:"l_ops_6_8", name:"长河物流", url:"https://vip.chhto.com/vipchlogin", visits:0 },
-      { id:"l_ops_6_9", name:"直评QA", url:"https://www.amztop101.com/client/#/login", visits:0 },
-      { id:"l_ops_6_10", name:"头程看板", url:"https://amz-freight-v3-43701.app.workbuddy.host/?sharecode=UDDPL6EVQ7", visits:0 },
-      { id:"l_ops_6_11", name:"补货建议看板", url:"https://fba-replenish-dashboard.app.workbuddy.host/FBA%E8%A1%A5%E8%B4%A7%E9%A2%84%E8%AD%A6%E7%9C%8B%E6%9D%BF.html?sharecode=YOMTUU2RAL", visits:0 },
-      { id:"l_ops_6_12", name:"滞销跟进看板", url:"https://amz-slow-dashboard.app.workbuddy.host/?sharecode=KXMXCJO5DT", visits:0 },
-      { id:"l_ops_6_13", name:"畅飞物流", url:"https://szcfsd.nextsls.com/tms/wos/home", visits:0 },
-      { id:"l_ops_6_14", name:"货件跟踪", url:"https://fba-shipment-tracking.app.workbuddy.host/?sharecode=ESJ6QV2HAL", visits:0 },
-      { id:"l_ops_6_15", name:"纳百万物流", url:"https://nabwan.nextsls.com/tms/wos/home", visits:0 },
-      { id:"l_ops_6_16", name:"极目", url:"https://www.jiimore.com/promotion/Pr-ndj2cPtDFqMYDAbDzoADZ", visits:0 },
-      { id:"l_ops_6_17", name:"H10", url:"https://i.helium10.com/c/6664989/3323618/37271", visits:0 },
-      { id:"l_ops_6_18", name:"链接打造表", url:"https://ycncsg8m1oyd.feishu.cn/wiki/KoHnwl4hoi0ODXk5fuZcKiCYnrc", visits:0 },
-      { id:"l_ops_6_19", name:"华海韵物流", url:"https://huahaiy.intelink.net.cn/oms/#/dashboard", visits:0 },
-      { id:"l_ops_6_20", name:"补货系数", url:"https://ycncsg8m1oyd.feishu.cn/wiki/BNunwbdZ9i6ae7kLsoZc6SRrnUb?from=from_copylink", visits:0 },
-      { id:"l_ops_6_21", name:"ALIVOY", url:"https://www.alivoy.com/#ai-teams", visits:0 },
+      { id:"l_ops_6_8", name:"直评QA", url:"https://www.amztop101.com/client/#/login", visits:0 },
+      { id:"l_ops_6_9", name:"补货建议看板", url:"https://fba-replenish-dashboard.app.workbuddy.host/FBA%E8%A1%A5%E8%B4%A7%E9%A2%84%E8%AD%A6%E7%9C%8B%E6%9D%BF.html?sharecode=YOMTUU2RAL", visits:0 },
+      { id:"l_ops_6_10", name:"滞销跟进看板", url:"https://amz-slow-dashboard.app.workbuddy.host/?sharecode=KXMXCJO5DT", visits:0 },
+      { id:"l_ops_6_11", name:"极目", url:"https://www.jiimore.com/promotion/Pr-ndj2cPtDFqMYDAbDzoADZ", visits:0 },
+      { id:"l_ops_6_12", name:"H10", url:"https://i.helium10.com/c/6664989/3323618/37271", visits:0 },
+      { id:"l_ops_6_13", name:"链接打造表", url:"https://ycncsg8m1oyd.feishu.cn/wiki/KoHnwl4hoi0ODXk5fuZcKiCYnrc", visits:0 },
+      { id:"l_ops_6_14", name:"补货系数", url:"https://ycncsg8m1oyd.feishu.cn/wiki/BNunwbdZ9i6ae7kLsoZc6SRrnUb?from=from_copylink", visits:0 },
+      { id:"l_ops_6_15", name:"ALIVOY", url:"https://www.alivoy.com/#ai-teams", visits:0 },
+    ] },
+  ],
+  logistics: [
+    { id:"m_logistics_0", title:"常用货代", collapsed:false, links:[
+      { id:"l_logistics_0_0", name:"长河物流", url:"https://vip.chhto.com/vipchlogin", visits:0 },
+      { id:"l_logistics_0_1", name:"纳百万物流", url:"https://nabwan.nextsls.com/tms/wos/home", visits:0 },
+      { id:"l_logistics_0_2", name:"畅飞物流", url:"https://szcfsd.nextsls.com/tms/wos/home", visits:0 },
+      { id:"l_logistics_0_3", name:"华海韵物流", url:"https://huahaiy.intelink.net.cn/oms/#/dashboard", visits:0 },
+    ] },
+    { id:"m_logistics_1", title:"常用看板", collapsed:false, links:[
+      { id:"l_logistics_1_0", name:"货件跟踪", url:"https://fba-shipment-tracking.app.workbuddy.host/?sharecode=ESJ6QV2HAL", visits:0 },
+      { id:"l_logistics_1_1", name:"头程看板", url:"https://amz-freight-v3-43701.app.workbuddy.host/?sharecode=UDDPL6EVQ7", visits:0 },
     ] },
   ],
   erp: [
@@ -2313,6 +2320,7 @@ const MODULES = {
   product: { render: (root)=>renderModules(root,"product"), desc:"产品开发相关的展会平台、展会网址与工具入口" },
   visual:  { render: (root)=>renderModules(root,"visual"),  desc:"视觉相关的视频工具与素材网站" },
   ops:     { render: (root)=>renderModules(root,"ops"),     desc:"运营相关的 BSR / 秒杀榜单与工具链接" },
+  logistics: { render: (root)=>renderModules(root,"logistics"), desc:"常用货代与物流看板入口" },
   erp:     { render: (root)=>renderModules(root,"erp"),     desc:"ERP 官网与后台入口" },
   finance: { render: (root)=>renderModules(root,"finance"), desc:"营收、应收、收款与对账工具" },
 
@@ -2710,7 +2718,8 @@ let messages = load("wb_ai", []);
 const CAT_KEYWORDS = {
   product: ["展会","产品","开发","选品","样品","工厂","1688","阿里","供应商","设计稿","规格"],
   visual:  ["视觉","设计","图片","素材","视频","剪辑","photoshop","海报","渲染","logo","配色","字体"],
-  ops:     ["运营","广告","推广","亚马逊","amz","amazon","shopee","tiktok","物流","仓储","店铺","卖家","listing","投放"],
+  ops:     ["运营","广告","推广","亚马逊","amz","amazon","shopee","tiktok","仓储","店铺","卖家","listing","投放"],
+  logistics: ["物流","货代","头程","货件","海运","空运","快递","清关","报关"],
   erp:     ["erp","系统","官网","后台","wms","oms","管理","mes"],
   finance: ["财务","税","发票","报销","汇率","结算","银行","利润","成本","工资","账单"],
 
